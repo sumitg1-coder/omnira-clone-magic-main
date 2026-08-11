@@ -233,12 +233,38 @@
 }
 
 @layer base {
-  * {
+  *,
+  *::before,
+  *::after {
     border-color: var(--color-border);
+    box-sizing: border-box;
+  }
+
+  html {
+    /* Prevent horizontal scroll at every breakpoint */
+    overflow-x: hidden;
+    /* Smooth scroll */
+    scroll-behavior: smooth;
+    /* iOS tap highlight */
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    /* Prevent horizontal overflow */
+    overflow-x: hidden;
+    /* Safe-area insets for notched devices */
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* Prevent images and media from ever exceeding their container */
+  img,
+  video,
+  svg,
+  canvas {
+    max-width: 100%;
+    height: auto;
   }
 }
