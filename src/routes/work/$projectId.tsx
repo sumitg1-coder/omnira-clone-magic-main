@@ -1,8 +1,11 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { ProjectDetail } from "@/components/site/ProjectDetail";
 
 export const Route = createFileRoute("/work/$projectId")({
-  beforeLoad: () => {
-    throw redirect({ to: "/work" });
-  },
-  component: () => null,
+  component: ProjectDetailPage,
 });
+
+function ProjectDetailPage() {
+  const { projectId } = Route.useParams();
+  return <ProjectDetail projectId={projectId} />;
+}
