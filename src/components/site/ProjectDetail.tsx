@@ -189,8 +189,8 @@ function ProjectHero({ project }: { project: Project }) {
         />
       </motion.div>
 
-      {/* Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent" />
+      {/* Gradient — dark scrim only at the bottom for text legibility, no white wash */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
       {/* Text — pinned to bottom, safe padding on all sizes */}
       <div className="absolute bottom-0 left-0 right-0 px-4 pb-10 sm:px-6 sm:pb-14 md:px-10 md:pb-16 lg:px-14">
@@ -205,7 +205,7 @@ function ProjectHero({ project }: { project: Project }) {
             {project.tags?.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 font-sans text-[9px] font-medium uppercase tracking-[0.2em] text-primary sm:px-3 sm:text-[10px] sm:tracking-[0.25em]"
+                className="rounded-full border border-white/25 bg-white/10 px-2.5 py-1 font-sans text-[9px] font-medium uppercase tracking-[0.2em] text-white/90 sm:px-3 sm:text-[10px] sm:tracking-[0.25em]"
               >
                 {tag}
               </span>
@@ -213,13 +213,13 @@ function ProjectHero({ project }: { project: Project }) {
           </motion.div>
 
           {/* Title — tightly controlled so it never overflows */}
-          <h1 className="font-display text-4xl leading-[1.0] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
+          <h1 className="font-display text-4xl leading-[1.0] text-white sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
             <AnimatedText text={project.title} delay={0.1} />
           </h1>
 
           {/* Meta row */}
           <motion.div
-            className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground sm:mt-5 sm:gap-x-7 sm:text-[11px] sm:tracking-[0.25em]"
+            className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-white/55 sm:mt-5 sm:gap-x-7 sm:text-[11px] sm:tracking-[0.25em]"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.7, ease: EASE }}
@@ -227,13 +227,13 @@ function ProjectHero({ project }: { project: Project }) {
             {project.client && <span>{project.client}</span>}
             {project.year && (
               <>
-                <span className="h-px w-3 bg-border sm:w-4" />
+                <span className="h-px w-3 bg-white/30 sm:w-4" />
                 <span>{project.year}</span>
               </>
             )}
             {project.role && (
               <>
-                <span className="h-px w-3 bg-border sm:w-4" />
+                <span className="h-px w-3 bg-white/30 sm:w-4" />
                 <span>{project.role}</span>
               </>
             )}
@@ -241,7 +241,7 @@ function ProjectHero({ project }: { project: Project }) {
 
           {/* Short description */}
           <motion.p
-            className="mt-3 max-w-lg font-sans text-xs leading-relaxed text-muted-foreground/80 sm:mt-4 sm:text-sm"
+            className="mt-3 max-w-lg font-sans text-xs leading-relaxed text-white/55 sm:mt-4 sm:text-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.7, delay: 0.85, ease: EASE }}
